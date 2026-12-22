@@ -25,19 +25,13 @@ Do these in order, with Roblox docked:
 | 5 | Wait to arrive (about 7 seconds), then press **F** | |
 | 6 | Hover over the difficulty you want | Grab **Difficulty**, then hover it |
 | 7 | Hover over **Create** | Grab **Create**, then hover it |
-| 8 | Hold right mouse and drag down until the camera looks straight down. Hold **A** for about 1 second, then hover over the Portal 1 spot | Grab **Portal 1** |
 
 Portal 2 needs no position. The macro only walks to it.
 
 If a click lands in the wrong place, grab that position again.
 
-## 3. Snip the boss bar
-
-1. Get into a fight so the boss health bar is on screen.
-2. Open the **Images** tab and type `boss_bar` exactly.
-3. Press **Snip** and drag a tight box around part of the bar that does not change as the boss loses health, such as the name or frame.
-
-## 4. Choose your settings
+ ## 3. Run it 
+ your settings
 
 - **Slot (1/2):** the number key pressed to equip when the boss appears.
 - **Attack Keys:** tick the moves to spam (Z X C V F R T Y).
@@ -47,7 +41,7 @@ If a click lands in the wrong place, grab that position again.
 
 Press **Save Settings**.
 
-## 5. Run it
+## 4. Run it
 
 1. Stand in the lobby with all menus closed.
 2. Press **Start Raid**.
