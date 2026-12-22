@@ -23,8 +23,8 @@ Do these in order, with Roblox docked:
 | 3 | Hover over **Hein Sukuna** | Grab **RAID click**, then hover Hein Sukuna |
 | 4 | Hover over **Teleport** | Grab **Teleport**, then hover Teleport |
 | 5 | Wait to arrive (about 7 seconds), then press **F** | |
-| 6 | Hover over the difficulty you want | Grab **Difficulty**, then click it |
-| 7 | Hover over **Create** | Grab **Create**, then click it |
+| 6 | Hover over the difficulty you want | Grab **Difficulty**, then hover it |
+| 7 | Hover over **Create** | Grab **Create**, then hover it |
 | 8 | Hold right mouse and drag down until the camera looks straight down. Hold **A** for about 1 second, then hover over the Portal 1 spot | Grab **Portal 1** |
 
 Portal 2 needs no position. The macro only walks to it.
