@@ -19,9 +19,9 @@ Do these in order, with Roblox docked:
 | Step | In the game | In the macro (Settings tab) |
 |---|---|---|
 | 1 | Press **M** to open the map and scroll all the way out | |
-| 2 | Hover over **Cursed Prodigy** | Grab **TP click**, then click Cursed Prodigy |
-| 3 | Hover over **Hein Sukuna** | Grab **RAID click**, then click Hein Sukuna |
-| 4 | Hover over **Teleport** | Grab **Teleport**, then click Teleport |
+| 2 | Hover over **Cursed Prodigy** | Grab **TP click**, then hover Cursed Prodigy |
+| 3 | Hover over **Hein Sukuna** | Grab **RAID click**, then hover Hein Sukuna |
+| 4 | Hover over **Teleport** | Grab **Teleport**, then hover Teleport |
 | 5 | Wait to arrive (about 7 seconds), then press **F** | |
 | 6 | Hover over the difficulty you want | Grab **Difficulty**, then click it |
 | 7 | Hover over **Create** | Grab **Create**, then click it |
