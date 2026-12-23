@@ -1,76 +1,116 @@
 # Hein-Sukuna Raid Macro
 
-Runs the Hein Sukuna raid in Jujutsu Unleashed on repeat. Windows 10 or 11 only.
-Using macros may break Roblox or game rules, so use it at your own risk.
+Automated Hein Sukuna raid macro for Jujutsu Unleashed. Features Diamond-style UI with docking, 24/7 image scanning, and comprehensive settings.
 
-## 1. Install and start
+## Features
 
-1. Right-click the zip, choose **Extract All**, and keep the files together in one folder.
-2. Double-click `Hein-Sukuna-Macro.bat`.
-3. The first start can take a few minutes while it installs what it needs. You need an internet connection.
-4. Open Roblox, join Jujutsu Unleashed, then press **Dock Roblox** in the macro.
+- **Diamond-style layout**: Log on the left, docked Roblox in the center, settings on the right
+- **24/7 image scanning**: 0.03s intervals for instant boss bar detection
+- **Portal alternation**: Automatically switches between Portal 1 and Portal 2 if boss bar doesn't appear within 10 seconds
+- **Auto-unequip on raid start**: Presses slot key (1/2) when boss bar is detected
+- **Win/loss tracking**: Counts wins when boss bar disappears (0.059s+), losses on timeout
+- **Auto-respawn**: ESC + R + Enter when boss bar vanishes for 5+ seconds
+- **Client-relative coordinates**: Coordinates scale with Roblox window size for consistency
+- **Smooth cursor movement**: Human-like gliding and wiggle clicks
+- **Move back option**: Optional S/W movements after teleport for positioning
+- **Single-file EXE**: All settings/logs/EXE built into one file for easy access
 
-## 2. Set your click positions (do this once)
+## Setup
 
-**How Grab works:** press **Grab**, move your mouse over the spot in the game, and hold still for 3 seconds. It saves by itself. Grab does not click, so click the button yourself afterwards to open the next menu.
+1. Double-click `Hein-Sukuna-Macro-2.1.25-Standalone.bat` to run
+2. First run auto-installs Python 3.12 and all dependencies
+3. Configure settings in the right panel:
+   - Select Cursed Technique (max 1)
+   - Select Weapon (max 1)
+   - Choose attack keys (z x c v f r t y)
+   - Set loop count (0 = infinite)
+   - **Grab 6 coordinate points** inside the Roblox window:
+     - TP click X/Y
+     - RAID click X/Y
+     - Teleport X/Y
+     - Difficulty X/Y
+     - Create X/Y
+     - Portal spawn 1 X/Y
+   - Set stop key (default F6)
+   - Set scan interval (default 0.03s)
+   - Enable "Move back" if you want S/W movements after teleport
 
-Do these in order, with Roblox docked:
+## Images Required
 
-| Step | In the game | In the macro (Settings tab) |
-|---|---|---|
-| 1 | Press **M** to open the map and scroll all the way out | |
-| 2 | Hover over **Cursed Prodigy** | Grab **TP click**, then hover Cursed Prodigy |
-| 3 | Hover over **Hein Sukuna** | Grab **RAID click**, then hover Hein Sukuna |
-| 4 | Hover over **Teleport** | Grab **Teleport**, then hover Teleport |
-| 5 | Wait to arrive (about 7 seconds), then press **F** | |
-| 6 | Hover over the difficulty you want | Grab **Difficulty**, then hover it |
-| 7 | Hover over **Create** | Grab **Create**, then hover it |
+Use the Snip tool in the Images tab to capture these from your game:
 
-Portal 2 needs no position. The macro only walks to it.
+- **`boss_bar`** - Boss health bar (REQUIRED - only image you need to snip)
 
-If a click lands in the wrong place, grab that position again.
+Note: Portal images are no longer required. The macro uses coordinate clicks for portal navigation instead of image detection.
 
- ## 3. Run it 
- your settings
+## Usage
 
-- **Slot (1/2):** the number key pressed to equip when the boss appears.
-- **Attack Keys:** tick the moves to spam (Z X C V F R T Y).
-- **Loops:** how many raids to run. `0` means forever.
-- **Stop Key:** F6 unless you change it.
-- Cursed Technique, Weapon, Screen Info and Scan Interval can be left alone. They do not change how the raid runs.
+1. Click "Dock Roblox" to embed the game window in the center panel
+2. Click "Start Raid" to begin
+3. Macro follows the plan:
 
-Press **Save Settings**.
+   **First loop (initial start):**
+   - Wait 3 seconds
+   - Camera align (center cursor, RMB down, drag 1200px in 20 steps)
+   - Open map (M)
+   - Zoom out (50 wheel notches)
+   - Click TP
+   - Click RAID
+   - Click Teleport
+   - Wait 7 seconds (or 6s + S for 0.34s if Move back enabled)
+   - Press F
+   - Click Difficulty
+   - Click Create
+   - Portal 1: Hold A 0.724s → click Portal Spawn 1 → hold W 1.454s
+   - Wait for boss bar (10s timeout)
+   - Attack with selected keys while boss bar visible
+   - Boss bar gone for 0.059s+ = WIN (counted)
+   - Boss bar gone for 5s+ = reset (respawn next loop)
 
-## 4. Run it
+   **Subsequent loops (after boss bar reset):**
+   - ESC + R + Enter (respawn)
+   - Wait 3 seconds
+   - Camera align, map, zoom, clicks...
+   - **Portal alternation**: If previous loop timed out (no boss bar in 10s), use Portal 2:
+     - Portal 2: Hold D 1.746s → hold S 0.516s → (optional W if Move back)
+   - Continue as above
 
-1. Stand in the lobby with all menus closed.
-2. Press **Start Raid**.
-3. Do not use your mouse or keyboard while it runs.
-4. Press **F6** or **Stop** to stop it.
+4. Press stop key (F6) or click "Stop" to halt
 
-### What it does each raid
+## Portal Logic
 
-1. Points the camera down, opens the map and zooms out.
-2. Clicks Cursed Prodigy, Hein Sukuna, then Teleport.
-3. Presses F, picks the difficulty and presses Create.
-4. Walks into a portal:
-   - **Portal 1:** holds A, clicks the Portal 1 spot, holds W.
-   - **Portal 2:** holds D, then S.
-5. Waits up to 10 seconds for the boss bar. If it never appears, it resets (ESC, R, Enter) and tries the other portal.
-6. Equips your slot and attacks. Each time the boss bar disappears it counts a win.
-7. Once the bar has been gone for 5 seconds, it resets and starts the next raid.
+The macro automatically alternates between two portal strategies:
 
-## Make an EXE (optional)
+- **Portal 1** (default): Hold A 0.724s → click Portal Spawn 1 coordinate → hold W 1.454s
+- **Portal 2** (fallback): Hold D 1.746s → hold S 0.516s → (optional W if Move back)
 
-Keep `Build_EXE.bat`, `requirements.txt` and `Hein-Sukuna-Macro.bat` together, then double-click `Build_EXE.bat`. When it finishes, `Hein-Sukuna-Macro.exe` appears in the same folder. Keep the EXE in that folder so it finds your `images` folder.
+If the boss bar doesn't appear within 10 seconds after Create, the macro switches to Portal 2 for the next attempt. When a raid completes successfully (boss bar appears), it switches back to Portal 1.
 
-## Problems
+## Win/Loss Detection
 
-| Problem | Fix |
-|---|---|
-| Start Raid does nothing | Read the log on the left. Usually a position or `boss_bar` is missing |
-| Roblox will not dock or takes no input | If Roblox runs as administrator, run the macro as administrator too |
-| Boss is there but not detected | Snip `boss_bar` again, tighter |
-| Setup or build fails | Install Python 3.12 from python.org, tick **Add to PATH**, and try again |
+- **Win**: Boss bar disappears for 0.059+ seconds (raid completed)
+- **Loss**: Boss bar never appears within 10 seconds (timeout → portal switch)
+- **Reset**: Boss bar gone for 5+ seconds (respawn for next loop)
 
-Settings and the log are saved in `%APPDATA%\HeinSukuna`.
+## Building EXE
+
+Double-click `Build_EXE.bat` to create a standalone executable.
+
+## Settings Saved
+
+Configuration and stats are saved to `%APPDATA%\HeinSukuna\hein_sukuna.cfg`.
+
+Logs are saved to `%APPDATA%\HeinSukuna\hein_sukuna.log`.
+
+## Coordinate System
+
+Coordinates are **client-relative** - they scale with the Roblox window size. This means if you resize the Roblox window, the macro will still click the correct relative positions.
+
+When you grab coordinates, they are saved as `{x, y, w, h}` where `w` and `h` are the reference window dimensions. The macro scales these to the current window size before clicking.
+
+## Troubleshooting
+
+- **"Missing required image templates"**: Open Images tab and snip `boss_bar` with that exact name
+- **"Missing or out-of-range click coordinates"**: Grab all 6 coordinate points inside the Roblox window
+- **Boss bar not found**: Increase the scan interval or adjust the boss_bar image threshold
+- **Wrong click positions**: Re-grab coordinates after resizing the Roblox window
